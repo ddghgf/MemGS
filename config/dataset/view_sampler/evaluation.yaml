@@ -1,0 +1,4 @@
+name: evaluation
+index_path: ${dataset.roots.0}/evaluation_index.json
+num_context_views: 2
+domain: 3d

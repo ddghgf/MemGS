@@ -1,0 +1,3 @@
+dataset:
+  view_sampler:
+    index_path: ${dataset.roots.0}/evaluation_index.json

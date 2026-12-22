@@ -1,0 +1,86 @@
+defaults:
+- backbone: resnet
+name: memgs
+opacity_mapping:
+  initial: 0.0
+  final: 0.0
+  warm_up: 1
+num_monocular_samples: 32
+num_surfaces: 1
+predict_opacity: false
+near_disparity: 3.0
+gaussians_per_pixel: 3
+gaussian_adapter:
+  gaussian_scale_min: 0.5
+  gaussian_scale_max: 15.0
+  sh_degree: 2
+  depth_sup: true
+d_feature: 128
+epipolar_transformer:
+  self_attention:
+    patch_size: 4
+    num_octaves: 10
+    num_layers: 2
+    num_heads: 4
+    d_token: 128
+    d_dot: 128
+    d_mlp: 256
+  num_octaves: 10
+  num_layers: 2
+  num_heads: 4
+  num_samples: 32
+  d_dot: 128
+  d_mlp: 256
+  downscale: 4
+apply_bounds_shim: true
+use_epipolar_transformer: false
+use_transmittance: false
+use_depth: false
+est_depth: cost
+use_semantic_fusion: true
+sam_model_type: fastsam
+fastsam_model_path: pretrained/FastSAM-x.pt
+fastsam_retina_masks: true
+fastsam_conf: 0.18
+fastsam_iou: 0.9
+clip_model: clip
+clip_model_type: ''
+clip_model_path: ''
+unet3d_in_channels: 64
+unet3d_out_channels: 64
+unet3d_D: 3
+unet3d_arch: MinkUNet14A
+voxel_size: 0.02
+memory: false
+memory_in_channels:
+- 32
+- 64
+- 128
+- 256
+memory_queue: -1
+memory_vmp_layer:
+- 0
+- 1
+- 2
+- 3
+unet_3d: false
+pcd_aug: false
+memgs:
+  tau_core: 0.2
+  sigma_d: 0.05
+  tau_obs: 8.0
+  tau_map: 8.0
+  tau_low: 0.2
+  tau_novel: 0.6
+  tau_rep: 0.1
+  rho_h: 0.95
+  memory_slots: 6
+  tau_u: 0.05
+  tau_v: 0.2
+  tau_e: 0.75
+  tau_n: 2
+  beta: 1.0
+  neighborhood_size: 3
+  map_radius_m: 0.05
+  eps: 1.0e-08
+export_ply: false
